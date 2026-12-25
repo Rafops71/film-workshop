@@ -23,7 +23,7 @@ def press(t,a): return r(t,a-.12,.12)*(1-r(t,a+.12,.25))
 begin(); cols=[b1,te,bc,co]; tr4=[tray(cols[i],b3,.50,label=f'cards/l{i}.png') for i in range(4)]; big=tray(b1,b2,1.0); random.seed(7)
 EN=[(env(cols[i%4],1.0),i%4,i//4,random.uniform(-.7,.7),random.uniform(-.25,.25),random.uniform(-.35,.35)) for i in range(8)]
 def s0(t):
-    X4=[-3.75,-1.25,1.25,3.75]; at=[b['work'],b['family'],b['bills'],b['hol']]; g=r(t,b['now']-.1,1.0)
+    X4=[-3.24,-1.08,1.08,3.24]; at=[b['work'],b['family'],b['bills'],b['hol']]; g=r(t,b['now']-.1,1.0)
     for i,o in enumerate(tr4): sc(o,.50*pop(t,-.3+i*.12)*(1-r(t,b['now']+.5,.6))); o.location=(X4[i],-.2-.0*g,.75*math.sin(math.pi*min(1,max(0,0)))+.03*math.sin(t*1.4+i*1.7)+.35)
     sc(big,pop(t,b['now']+.25,.9)); 
     for n,(o,i,j,x,y,a) in enumerate(EN):
@@ -74,7 +74,7 @@ def s6(t):
     t6=T[6]; fl=lambda i,s=1.:math.sin(t*1.5*s+i*1.9); f=r(t,b['look']-.4,1.1); random.seed(3)
     for i,o in enumerate(ST): a=random.uniform(-.22,.22); s=pop(t,t6+i*.13); sc(o,s); o.location=(X[6]-.2+a*1.5+(i-2.5)*.16+(i-2.5)*.5*f,.35+i*.18+.6*f,1.62+.02*fl(i)); o.rotation_euler=(0,a*.8,.05*fl(i,.5))
     s=pop(t,t6+.75); sc(iv,s*(1+.12*f)); iv.location=(X[6]+.05*(1-f),-.0-1.1*f,1.7+.03*fl(1)); iv.rotation_euler=(0,.10*(1-f)-.02,.04*fl(2,.6)-.05*f)
-    sc(aq,pop(t,b['amt']-.7)); aq.location=(X[6],-.6,4.05+.03*fl(3)); swap(aqx,f"a{int(cl((t-b['amt'])/.9)*6)}")
+    sc(aq,pop(t,b['amt']-.7)); aq.location=(X[6],-.6,3.88+.03*fl(3)); swap(aqx,f"a{int(cl((t-b['amt'])/.9)*6)}")
     g=r(t,b['look'],2.6); hx,hz=X[6]+.86,1.46; m6.location=(L(X[6]-1.6,hx-.02,g)+.7*math.sin(g*9)*(1-g),-1.75,L(3.2,hz,g)); w=r(t,b['scan']-.1,.6); sc(m6,1.05*pop(t,b['look']-.3)*(1-r(t,b['scan']+.05,.5))); sc(hl,1.12*pop(t,b['scan']+.15)*(1+.03*math.sin(t*6))); hl.location=(hx,-1.27,hz+.03*fl(1)); hl.rotation_euler=(0,-.02,.04*fl(2,.6)-.05)
 # ---- 7 snooze, later, reminder, undo
 begin(); ck=empty((X[7]-1.9,0,2.05)); lathe(b1,[(0,0),(1.22,0),(1.36,.08),(1.36,.30),(1.24,.38),(1.18,.30),(0,.30)],rot=(math.pi/2,0,0),par=ck); lathe(wh,[(0,.31),(1.17,.31)],rot=(math.pi/2,0,0),par=ck); [box(dk,.07,.04,.20 if i%3==0 else .11,.02,(1.0*math.sin(i*math.pi/6),-.33,1.0*math.cos(i*math.pi/6)),(0,i*math.pi/6,0),ck) for i in range(12)]; hh=empty((0,-.37,0),par=ck); box(dk,.11,.05,.62,.04,(0,0,.25),par=hh); mh=empty((0,-.43,0),par=ck); box(b1,.08,.05,.92,.03,(0,0,.38),par=mh); lathe(co,[(0,0),(.09,0),(.09,.12),(0,.12)],(0,-.36,0),(math.pi/2,0,0),ck); [lathe(b2,[(0,0),(.30,0),(.24,.18),(.10,.27),(0,.28)],(x,-.15,1.28),(0,a,0),ck) for x,a in((-.72,-.5),(.72,.5))]
@@ -83,7 +83,7 @@ def s7(t):
     t7=T[7]; fl=lambda i,s=1.:math.sin(t*1.5*s+i*1.9); fast=r(t,b['snz'],1.6)*9+r(t,b['later']-.4,1.2)*7; sc(ck,pop(t,t7)); an=t*.35+fast; mh.rotation_euler=(0,an,0); hh.rotation_euler=(0,an/12+1,0); ck.rotation_euler=(0,.03*fl(1),.12)
     aw=r(t,b['snz'],1.0)*(1-r(t,b['back'],.9)); go=r(t,b['soon']-.35,1.5); un=r(t,b['undo']+.1,1.1); g=go*(1-un); sc(z7,1.45*pop(t,t7+.35)*(1-.78*aw)); z7.location=(X[7]+1.6-3.5*aw+g*2.6,-.4+1.5*aw,1.95+.04*fl(2)+1.3*math.sin(math.pi*aw)+g*2.7); z7.rotation_euler=(0,-.35*g+.15*math.sin(aw*math.pi),-.12+aw*2*math.pi)
     a=pop(t,b['later']-.2)*out(t,b['rem']+.1); sc(l7,a); l7.location=(X[7]+1.6,-1.0,.72); l7.rotation_euler=(0,0,-.12)
-    v=pop(t,b['rem']-.1)*out(t,b['soon']-.7); sw=math.exp(-max(0,t-b['rem']-.2)*.7); sc(be,1.05*v); be.location=(X[7]+3.35,-1.1,3.15); be.rotation_euler=(0,.5*math.sin((t-b['rem'])*13)*sw,0); sc(n7,v); n7.location=(X[7]+1.6,-1.0,.72); n7.rotation_euler=(0,0,-.12)
+    v=pop(t,b['rem']-.1)*out(t,b['soon']-.7); sw=math.exp(-max(0,t-b['rem']-.2)*.7); sc(be,1.05*v); be.location=(X[7]+2.95,-1.1,2.85); be.rotation_euler=(0,.5*math.sin((t-b['rem'])*13)*sw,0); sc(n7,v); n7.location=(X[7]+1.6,-1.0,.72); n7.rotation_euler=(0,0,-.12)
     sc(u7,pop(t,b['soon']-.1)); u7.location=(X[7]+1.6,-.9,.85); u7.rotation_euler=(0,0,-.12); pr=press(t,b['undo']); uc.location=(0,-.22+.17*pr,0); ap=E((t-b['undo']+1.15)/1.0); q=r(t,b['undo']+.5,.8); ar7.location=(X[7]+L(4.8,1.9,ap)+3*q,-1.75+.17*pr,L(-.7,.92,ap)-q); sc(ar7,.66*min(1,ap*5)); ar7.rotation_euler=(0,0,-.14)
 # ---- 8 on your own computer
 begin(); lp=empty((X[8],0,0)); box(mat('alu','c9d6e2',.35,.3),4.6,3.0,.20,.22,(0,-.5,.12),par=lp,axis=2,r2=.06); box(dk,3.9,1.35,.03,.10,(0,-.25,.225),par=lp,axis=2,r2=.01); [box(b3,.30,.20,.05,.05,(-1.71+i*.38,.20-j*.29,.255),par=lp,seg=2) for i in range(10) for j in range(4)]; box(b2,1.1,.62,.02,.08,(0,-1.42,.228),par=lp,axis=2,r2=.006); ld=empty((0,.95,.22),(-.22,0,0),lp); box(b1,4.6,.16,2.95,.20,(0,.05,1.48),par=ld,axis=1,r2=.05); sm8,_=pic('scr8.jpg',rough=.35); box(dk,4.35,.04,2.72,.14,(0,-.05,1.48),par=ld,axis=1,r2=.012); quad(sm8,4.1,2.5625,(0,-.078,1.48),par=ld)
@@ -100,10 +100,10 @@ def s8(t):
     t8=T[8]; fl=lambda i,s=1.:math.sin(t*1.5*s+i*1.9); sc(lp,.98*pop(t,t8+.0,.9)); ld.rotation_euler=(L(1.35,-.22,r(t,t8+.35,1.0)),0,0); f=r(t,b['simple']-.35,.9)
     for i,(o,x) in enumerate(E8): u=cl((t-b['own']+1.1-i*.26)/1.1); v=E(u); o.location=(X[8]+x*(1-v),L(-2.6,-.15,v),L(5.6,1.5,v)); o.rotation_euler=(-.2*v,(1-v)*x,x*(1-v)); sc(o,.85*min(1,u*6)*(1-r(t,b['own']-1.1+i*.26+.85,.25)))
     s=pop(t,b['net']-.3)*(1-f); sc(wf,.95*s); wf.location=(X[8]+3.0,-.4,2.55+.04*fl(1)); bar.scale=(1,1,max(HIDE,r(t,b['net']+.25,.35))); sc(wl,s); wl.location=(X[8]+3.0,-.5,1.95+.04*fl(1)); wl.rotation_euler=(0,0,-.14)
-    sc(en,pop(t,b['simple']-.1,.8)); en.location=(X[8],-1.2,4.25+.03*fl(2)); en.rotation_euler=(-.05,0,0)
+    sc(en,pop(t,b['simple']-.1,.8)); en.location=(X[8],-1.2,4.0+.03*fl(2)); en.rotation_euler=(-.05,0,0)
 ORDER.append(set(bpy.data.objects)); OBJ=[ORDER[i+1]-ORDER[i] for i in range(9)]
 kl=[area((-5,-6,8),(0,0,1.5),5,5,760,(1,.97,.93)),area((6,-5,4),(0,0,1.5),4,4,170,(.85,.93,1)),area((2,5,8),(0,0,1.5),5,3,200)]; base=[o.location.copy() for o in kl]; world((.90,.94,.98),.42)
-VIEW=[(9.7,1.45),(11.6,2.35),(9.9,1.95),(9.6,1.8),(9.4,1.75),(10.2,1.95),(10.6,2.2),(10.4,2.0),(10.8,2.0)]; K=[]
+VIEW=[(11.0,1.55),(11.6,2.35),(9.9,1.95),(9.6,1.8),(9.4,1.75),(10.2,1.95),(10.6,2.2),(10.4,2.0),(10.8,2.0)]; K=[]
 for i,(d,z) in enumerate(VIEW):
     a,e=T[i]+(0 if i==0 else .75),T[i+1]-(.45 if i<8 else 0); m=(a+e)/2; K+=[(a,(X[i]-.9,-d,2.9),(X[i],0,z),42),(m,(X[i]+.1,-d+.75,2.55),(X[i],0,z-.03),42)]+([(e,(X[i]+.9,-d+.2,2.6),(X[i]+.05,0,z),42)] if i<8 else [(b['simple'],(X[i]+.6,-d+.3,2.6),(X[i],0,2.1),42),(e+.5,(X[i],-12.6,2.9),(X[i],0,2.55),42)])
 def path(K,t):
