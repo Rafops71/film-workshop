@@ -1,0 +1,83 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font-family:"Trebuchet MS","Fira Sans",sans-serif;color:#26343f}
+#view{position:absolute;inset:0;overflow:hidden;background:linear-gradient(160deg,#eef4f9,#c3d4e4)}
+#cam{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+.win{position:absolute;inset:0;background:#e6edf4;display:flex;flex-direction:column;overflow:hidden}
+.tour .win{border-radius:22px;box-shadow:0 24px 70px #2a476455}
+.top{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#c9d8e6;height:92px}
+.btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 10px;border-radius:16px;background:#fff;border:1px solid #b5c8da;box-shadow:0 3px 0 #a9bfd3;font-size:13px;font-weight:600;white-space:nowrap}
+.btn svg{width:28px;height:28px}.main{background:#5b7fa3;color:#fff}
+.search{margin-left:auto;width:330px;height:46px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #b5c8da;border-radius:16px;padding:0 14px;font-size:16px;white-space:nowrap}
+.search svg{width:22px;height:22px;flex:none}.ph{color:#8596a5}
+.body{flex:1;display:flex;gap:12px;padding:12px;min-height:0}
+.side{width:190px;padding:6px 2px}.list,.read{background:#fff;border:1px solid #dde6ee;border-radius:20px;overflow:hidden}
+.f{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;font-size:15px}.f svg{width:22px;height:22px}.f.on{background:#d3e0ec;font-weight:700}.f b{margin-left:auto;font-size:13px}
+.cap{font-size:12px;color:#5d7386;padding:14px 12px 4px}.dot{width:12px;height:12px;border-radius:6px;margin:0 5px}
+.list{width:370px;position:relative}.lh{padding:13px 16px;font-weight:700;font-size:17px;color:#46688a;height:48px;border-bottom:1px solid #dde6ee;white-space:nowrap}
+.m{position:absolute;left:0;right:0;height:78px;display:flex;gap:11px;padding:13px 14px;border-bottom:1px solid #dde6ee;font-size:14px;background:#fff;line-height:1.3}
+.av{width:38px;height:38px;flex:none;border-radius:14px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.m .t{min-width:0;flex:1}.m .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m .g{color:#6b7d8c}
+.read{flex:1;padding:20px 26px;font-size:15px;line-height:1.5;position:relative}.read h3{margin:0;font-size:23px;color:#46688a}.from{color:#6b7d8c;font-size:14px;margin-bottom:12px}
+.acts{display:flex;gap:8px;margin-bottom:14px}.act{display:flex;align-items:center;gap:7px;background:#d3e0ec;border-radius:14px;padding:8px 13px;font-size:14px;font-weight:600}.act svg{width:19px;height:19px}
+.card{background:#eaf1f8;border:1px solid #b5c8da;border-radius:18px;padding:0 18px;overflow:hidden;margin-bottom:14px}.card h4{margin:14px 0 6px;color:#46688a;font-size:16px}
+.ln{margin:5px 0;font-size:16px}.meet{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 14px;margin:12px 0 14px;font-size:15px}.meet svg{width:34px;height:34px}.go{margin-left:auto;background:#5b7fa3;color:#fff;border-radius:14px;padding:9px 14px;font-weight:700}
+.q{border-top:1px solid #dde6ee;padding:9px 0;color:#41525f}
+.comp{position:absolute;left:215px;top:120px;width:850px;height:630px;background:#fff;border-radius:22px;box-shadow:0 20px 60px #24405a66;border:1px solid #b5c8da;overflow:hidden}
+.ch{background:#c9d8e6;padding:14px 20px;font-weight:700;font-size:17px}.row{border-bottom:1px solid #dde6ee;padding:11px 22px;font-size:16px}.row i{font-style:normal;color:#6b7d8c;display:inline-block;width:80px}
+.ask{margin:16px 22px;background:#eaf1f8;border:1px solid #b5c8da;border-radius:18px;padding:13px 16px;display:flex;gap:14px;align-items:center;font-size:18px;min-height:74px}
+.mic{flex:none;background:#fff;border:1px solid #b5c8da;box-shadow:0 3px 0 #a9bfd3;border-radius:16px;padding:10px 14px;font-weight:700;display:flex;gap:8px;align-items:center;font-size:15px}
+.bars{display:flex;gap:3px;align-items:center;height:24px}.bars u{width:4px;background:#5b7fa3;border-radius:2px}
+.txt{padding:4px 26px;font-size:18px;line-height:1.55;white-space:pre-wrap}.send{position:absolute;left:22px;bottom:20px;background:#5b7fa3;color:#fff;font-weight:700;font-size:18px;border-radius:16px;padding:12px 32px;box-shadow:0 3px 0 #46688a}
+.sent{position:absolute;right:24px;bottom:28px;font-size:16px;color:#46688a;font-weight:700}
+#ptr{position:absolute;width:30px;height:30px;left:0;top:0;filter:drop-shadow(0 2px 3px #0006)}#ring{position:absolute;border:4px solid #5b7fa3;border-radius:50%;left:0;top:0;width:60px;height:60px;margin:-30px}
+#sub{position:absolute;left:0;right:0;bottom:26px;text-align:center}#sub span{display:inline-block;background:#fffffff0;color:#2f4e6d;font-size:27px;font-weight:700;padding:11px 28px;border-radius:22px;box-shadow:0 6px 24px #2a476440}
+</style></head><body><div id="view"><div id="cam"></div><div id="sub"></div></div>
+<script src="icons.js"></script><script>
+const Q=new URLSearchParams(location.search),TOUR=Q.has('tour'),VW=innerWidth,VH=innerHeight;if(TOUR)view.className='tour';
+const T=(Q.get('b')||'0,4.6,9,16,21.2,28').split(',').map(Number);
+const I=k=>`<svg viewBox="0 0 32 32">${ICONS[k]}</svg>`,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),e=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)},r=(t,a,d)=>e((t-a)/d);
+const b=(k,t,m)=>`<div class="btn ${m||''}">${I(k)}<span>${t}</span></div>`,f=(k,t,o,n)=>`<div class="f ${o||''}">${I(k)}<span>${t}</span>${n?`<b>${n}</b>`:''}</div>`,ac=(c,t,n)=>`<div class="f"><span class="dot" style="background:${c}"></span><span>${t}</span><b>${n}</b></div>`;
+const C={w:'#5b7fa3',h:'#4aa3a0',c:'#e08a6d'};
+const M=[['Anna Peeters','Offer for the spring order','The new prices are in the attachment.','w'],['City Library','Two books are due soon','Please return or renew them by Friday.','h'],['Marc Janssens','Garden party: who brings what?','8 messages, 4 people','c'],['Northwind Travel','Your booking is confirmed','Flight and hotel details are below.','h'],['Anna Peeters','A question about the offer','Could you look at page two?','w'],['Sofia Rossi','Photos from the fair','I picked the best ones for you.','c'],['Green Energy Co.','Your monthly statement','Your statement is ready to view.','h'],['Tom Baker','Lunch on Thursday?','Does half past twelve suit you?','w']];
+const ASKQ='the offer Anna sent last week',SAY='tell Marc I will be there on Saturday and I bring the dessert',DRAFT='Hi Marc,\n\nThank you for organising this. I will be there on Saturday, and I will bring the dessert.\n\nSee you then,\nLaura';
+cam.innerHTML=`<div class="win"><div class="top">${b('memo','New mail','main')}${b('right-arrow-curving-left','Reply')}${b('right-arrow','Forward')}${b('file-cabinet','Archive')}${b('wastebasket','Delete')}${b('triangular-flag','Flag')}${b('counterclockwise-arrows-button','Check mail')}${b('spiral-calendar','Calendar')}${b('busts-in-silhouette','Contacts')}<div class="search" id="se">${I('magnifying-glass-tilted-left')}<span id="st"></span></div></div>
+<div class="body"><div class="side">${f('inbox-tray','All inboxes','on',8)}${f('page-facing-up','Drafts')}${f('outbox-tray','Sent')}<div class="cap">Accounts</div>${ac(C.w,'Work',3)}${ac(C.h,'Home',3)}${ac(C.c,'Friends',2)}</div>
+<div class="list"><div class="lh" id="lh"></div>${M.map((m,i)=>`<div class="m" id="m${i}"><div class="av" style="background:${C[m[3]]}">${m[0][0]}</div><div class="t"><div><b>${m[0]}</b></div><div>${m[1]}</div><div class="g">${m[2]}</div></div></div>`).join('')}</div>
+<div class="read"><div id="r1"><h3>Offer for the spring order</h3><div class="from">Anna Peeters, Tuesday 09:14</div><div class="acts"><div class="act">${I('right-arrow-curving-left')}Reply</div><div class="act">${I('right-arrow')}Forward</div></div>Good morning,<br><br>The new prices are in the attachment. Delivery can start in the second week of March.<br><br>Kind regards,<br>Anna</div>
+<div id="r2"><h3>Garden party: who brings what?</h3><div class="from">Marc Janssens and 3 others, 8 messages</div><div class="acts"><div class="act">${I('right-arrow-curving-left')}Reply</div><div class="act">${I('right-arrow')}Forward</div><div class="act" id="su">Summarise</div></div>
+<div class="card" id="cd"><h4>Summary</h4><div class="ln" id="l0">• The party is on Saturday, at Marc's house.</div><div class="ln" id="l1">• Sofia brings drinks, Tom brings the salad.</div><div class="ln" id="l2">• Still needed: a dessert.</div><div class="meet" id="mt">${I('spiral-calendar')}<div><b>Garden party</b><br>Saturday 16 May, 15:00</div><div class="go" id="sv">Save to calendar</div></div></div>
+${['<b>Marc:</b> Shall we say Saturday at three, at my place?','<b>Sofia:</b> Lovely! I can bring the drinks.','<b>Tom:</b> Count me in. I will make a big salad.','<b>Marc:</b> Perfect. Then we only need a dessert.','<b>Sofia:</b> Is there parking near the house?','<b>Marc:</b> Yes, plenty, right across the street.'].map(x=>`<div class="q">${x}</div>`).join('')}</div></div></div></div>
+<div class="comp" id="co"><div class="ch">New mail</div><div class="row"><i>To</i>Marc Janssens</div><div class="row"><i>Subject</i>Garden party</div><div class="ask"><div class="mic" id="mi"><span class="bars" id="ba"></span><span id="mc"></span></div><div id="sp"></div></div><div class="txt" id="tx"></div><div class="send" id="sd">Send</div><div class="sent" id="sn"></div></div>
+<div id="ring"></div><svg id="ptr" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1 4 7-3 1.500-4-7-5 5z" fill="#fff" stroke="#26343f" stroke-width="1.500"/></svg>`;
+const D=T.map((x,i)=>T[i+1]-x);
+const k={q:T[1]+.35,qe:T[1]+D[1]*.55,open:T[2]+.35,sum:T[2]+D[2]*.2,meet:T[2]+D[2]*.58,comp:T[3]+.1,say:T[3]+D[3]*.2,wr:T[3]+D[3]*.62,wre:T[4]-.1,send:T[4]+D[4]*.62};
+const o=(el,v)=>{el.style.opacity=v};
+function state(t){
+ const res=r(t,k.qe+.1,.6)*(1-r(t,T[2]-.15,.4));
+ const n=Math.floor(cl((t-k.q-.35)/(k.qe-k.q-.4))*ASKQ.length);st.innerHTML=t>k.q&&t<T[2]?ASKQ.slice(0,n)+(t%1<.55?'|':''):'<span class="ph">Ask or search</span>';
+ lh.textContent=res>.5?'2 emails found':'All inboxes';
+ M.forEach((m,i)=>{const el=window['m'+i],hit=i==0||i==4,a=TOUR||1?r(t,.15+(7-i)*.17,.55):1;let y=48+i*78-(1-a)*46;let op=a;if(res){if(hit)y+=((i?1:0)-i)*78*res;else op*=1-res}
+  el.style.transform=`translateY(${y-48}px)`;el.style.top='48px';o(el,op);el.style.background=(t>=k.qe+.8&&t<T[2]&&i==0)||(t>=k.open+.25&&i==2)?'#d3e0ec':'#fff'});
+ const a=r(t,k.qe+.8,.4),c=r(t,k.open+.4,.3);o(r1,a*(1-r(t,k.open+.15,.25)));r1.style.display=c<1?'':'none';o(r2,c);r2.style.position='absolute';r2.style.left='26px';r2.style.right='26px';r2.style.top='20px';
+ const h=r(t,k.sum,.7),mm=r(t,k.meet,.6);cd.style.height=(132*h+82*mm)+'px';cd.style.marginBottom=14*h+'px';cd.style.borderWidth=h>0?'1px':0;[l0,l1,l2].forEach((l,i)=>{const z=r(t,k.sum+.45+i*.45,.4);o(l,z);l.style.transform=`translateX(${(1-z)*-14}px)`});o(mt,mm);
+ const p=r(t,k.comp,.6);co.style.display=p>0?'':'none';o(co,p);co.style.transform=`translateY(${(1-p)*70}px)`;
+ const rec=t>=k.say&&t<k.wr-.15;mc.textContent=rec?'Stop':'Speak';ba.innerHTML=[0,1,2,3,4].map(i=>`<u style="height:${rec?6+16*Math.abs(Math.sin(t*(7+i*1.7)+i*2)):5}px"></u>`).join('');
+ const w=SAY.split(' ');sp.textContent=w.slice(0,Math.floor(cl((t-k.say-.1)/(k.wr-k.say-.5))*w.length)).join(' ');
+ tx.textContent=DRAFT.slice(0,Math.floor(cl((t-k.wr)/(k.wre-k.wr))*DRAFT.length));
+ const pr=t>=k.send&&t<k.send+.16;sd.style.transform=pr?'translateY(3px)':'';sd.style.boxShadow=pr?'none':'';sn.textContent=t>k.send+.15?'Sending in '+Math.max(0,10-Math.floor(t-k.send))+'s     Undo':'';
+}
+const off=[1000,700];const keys=[[0,off],[k.q-.1,'se',1],[k.qe+.9,'m0'],[k.open+.2,'m2',1],[k.sum-.05,'su',1],[k.meet+.9,'sv'],[k.say-.05,'mi',1],[k.wr-.15,'mi',1],[k.wr+1.1,[900,560]],[T[4]+.9,'sd'],[k.send,'sd',1],[T[5],'sd']];
+cam.style.transform='';const P=keys.map(([t,s,c])=>{if(Array.isArray(s))return{t,x:s[0],y:s[1]};state(t+(s=='sv'||s=='m0'?0:.7));const q=window[s].getBoundingClientRect();return{t,x:q.x+q.width*(s=='se'?.35:.55),y:q.y+q.height*.55,c}});
+const F=TOUR?[[0,640,400,.86],[T[1]+.1,600,380,1.1],[k.q+.5,930,200,1.55],[k.qe+.1,880,230,1.5],[k.open,640,400,1.05],[k.sum+.5,900,330,1.6],[T[3]-.7,900,370,1.65],[k.comp+.7,640,430,1.2],[k.say+.6,640,380,1.55],[k.wr,640,400,1.5],[T[4]-.2,640,470,1.5],[T[4]+1,560,560,1.6],[k.send+.3,600,540,1.5],[T[5]-.2,640,400,1],[T[5]+9,640,400,1]]:[];
+const mix=(A,t,g)=>{let i=0;while(i<A.length-2&&t>=g(A[i+1]))i++;return[A[i],A[i+1],e((t-g(A[i]))/(g(A[i+1])-g(A[i])||1))]};
+const SUB=['Every account in one place','Ask, and the right emails appear','Long conversations, in short','Speak, and the email is written','You always press Send'];
+window.seek=t=>{state(t);
+ // the pointer waits, then travels in the last 0.8 s before each target
+ let i=0;while(i<P.length-2&&t>=P[i+1].t)i++;const A=P[i],B=P[i+1],tr=Math.min(.85,B.t-A.t),z=e((t-(B.t-tr))/tr),x=A.x+(B.x-A.x)*z,y=A.y+(B.y-A.y)*z;
+ let press=1;ring.style.opacity=0;for(const q of P)if(q.c){const d=t-q.t;if(d>=0&&d<.5){o(ring,1-d/.5);ring.style.transform=`translate(${q.x}px,${q.y}px) scale(${.3+d*1.8})`}if(Math.abs(d)<.12)press=.85}
+ ptr.style.transform=`translate(${x-5}px,${y-3}px) scale(${press})`;
+ if(TOUR){const[a,c,u]=mix(F,t,q=>q[0]),L=(j)=>a[j]+(c[j]-a[j])*u,zo=Math.exp(Math.log(a[3])+(Math.log(c[3])-Math.log(a[3]))*u),s=.8*zo;
+  cam.style.transform=`translate(${VW/2-L(1)*s}px,${(VH-50)/2-L(2)*s+(zo-1)*-10}px) scale(${s})`;
+  let j=0;while(j<4&&t>=T[j+1])j++;const v=r(t,T[j]+.1,.4)*(1-r(t,T[j+1]-.35,.3));sub.innerHTML=`<span>${SUB[j]}</span>`;o(sub,v);sub.style.transform=`translateY(${(1-v)*14}px)`}
+};seek(+(Q.get('t')||0));
+</script></body></html>

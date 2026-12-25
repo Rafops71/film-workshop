@@ -1,0 +1,66 @@
+name: Draft films
+on:
+  push:
+    branches: [render]
+permissions:
+  contents: read
+concurrency: { group: film-drafts, cancel-in-progress: true }
+jobs:
+  screens:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q playwright==1.62.0
+      - shell: bash
+        run: |
+          python screens.py cards 0 1; mv out cards
+          python screens.py app 0 2 & python screens.py app 1 2 & wait; mv out scr
+          if [ "$(tr -d "\r" < MODE)" = full ]; then python screens.py tour 0 2 & python screens.py tour 1 2 & wait; mv out tour; fi
+      - uses: actions/upload-artifact@v6
+        with: { name: screens, path: "cards\nscr\ntour", retention-days: 5, compression-level: 0 }
+  render:
+    needs: screens
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { world: [A, B], part: [0, 1, 2, 3, 4, 5] } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - uses: actions/download-artifact@v6
+        with: { name: screens }
+      - run: |
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null || true
+          pip install -q bpy; pip list 2>/dev/null | grep -i bpy
+      - name: Render
+        shell: bash
+        run: |
+          if [ "$(tr -d "\r" < MODE)" = full ]; then ST=$([ ${{ matrix.world }} = A ] && echo 2 || echo 1); F=$(seq $(( ${{ matrix.part }} * ST )) $(( 6 * ST )) 671); else F=$(python -c "import sys;print(*list(map(int,open('STILLS').read().split()))[${{ matrix.part }}::6])"); fi
+          python world.py ${{ matrix.world }} r${{ matrix.world }} $F 2>&1 | grep -vE '^(Fra|Saved| *Time|$)' | tail -60
+      - uses: actions/upload-artifact@v6
+        with: { name: "render-${{ matrix.world }}-${{ matrix.part }}", path: "r${{ matrix.world }}", retention-days: 5, compression-level: 0 }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - uses: actions/download-artifact@v6
+        with: { name: screens }
+      - uses: actions/download-artifact@v6
+        with: { pattern: 'render-*', path: got }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q opencv-python-headless numpy
+          mkdir -p rA rB pl out; mv got/render-A-*/*.jpg rA/; mv got/render-B-*/*.jpg rB/
+          if grep -q full MODE; then
+            ffmpeg -v error -y -framerate 12 -pattern_type glob -i 'rA/*.jpg' -vf "tpad=stop_mode=clone:stop=2,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none" -start_number 0 -q:v 2 pl/%04d.jpg; ls pl | wc -l
+            python comp.py pl cA $(seq 0 2 671) & python comp.py pl cA $(seq 1 2 671) & wait
+            A='[1]adelay=1000:all=1,apad,loudnorm=I=-16:TP=-1.5:LRA=11[a]'; X="-map [v] -map [a] -t 28 -r 24 -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p -c:a aac -b:a 160k -ar 48000 -movflags +faststart"
+            go(){ ffmpeg -v error -y -framerate 24 -i "$1/%04d.jpg" -i voice.wav -filter_complex "[0]scale=1280:720:flags=lanczos,fade=t=in:st=0:d=0.3,fade=t=out:st=27.5:d=0.5[v];$A" $X "out/$2.mp4"; ffprobe -v error -show_entries format=duration,size -of csv=p=0 "out/$2.mp4"; }
+            go cA style-A-real-life; go rB style-B-toy-world; go tour style-C-guided-tour
+          else python comp.py rA out/A $(tr -d '\r' < STILLS); mv rB out/B; fi
+      - uses: actions/upload-artifact@v6
+        with: { name: films, path: out, retention-days: 30, compression-level: 0 }
