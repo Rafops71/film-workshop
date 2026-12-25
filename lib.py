@@ -60,7 +60,7 @@ sys.path.insert(0,'.'); import json; from campath import path; B=json.load(open(
 
 wh=mat('wh','fbfcfe',.42,coat=.25); b1=mat('b1','5b7fa3',.38,coat=.35); b2=mat('b2','a9c2da',.42,coat=.25); b3=mat('b3','d3e0ec',.45,coat=.2); co=mat('co','e08a6d',.4,coat=.3); te=mat('te','4aa3a0',.4,coat=.3); dk=mat('dk','34495c',.4,coat=.3); acc=[b1,te,co]
 # endless powder floor that curves up into the wall
-bm=bmesh.new(); pr=[(-14,0),(3,0)]+[(3+4*math.sin(a/12*math.pi/2),4-4*math.cos(a/12*math.pi/2)) for a in range(1,13)]+[(7,16)]; g=[[bm.verts.new((x,y,z)) for y,z in pr] for x in(-30,80)]; [bm.faces.new((g[0][i],g[1][i],g[1][i+1],g[0][i+1])) for i in range(len(pr)-1)]; me=bpy.data.meshes.new('cyc'); bm.to_mesh(me); bm.free(); add(me,mat('cyc','bccfe2',.85))
+bm=bmesh.new(); pr=[(-14,0),(3,0)]+[(3+4*math.sin(a/12*math.pi/2),4-4*math.cos(a/12*math.pi/2)) for a in range(1,13)]+[(7,16)]; g=[[bm.verts.new((x,y,z)) for y,z in pr] for x in(-40,160)]; [bm.faces.new((g[0][i],g[1][i],g[1][i+1],g[0][i+1])) for i in range(len(pr)-1)]; me=bpy.data.meshes.new('cyc'); bm.to_mesh(me); bm.free(); add(me,mat('cyc','bccfe2',.85))
 def card(p,w,h,par=None,rim=wh,th=.09,m=.09):
     o=empty(par=par); box(rim,w+m,th,h+m,.13,par=o,axis=1,r2=.03); mm,x=pic(p); quad(mm,w,h,(0,-th/2-.004,0),par=o); return o,x
 def env(c,s=1.):

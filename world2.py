@@ -13,7 +13,7 @@ def tray(col,back_,s,x=0,label=None):
 def button(p,col=b1):
     bu=empty(); box(dk,2.5,.7,1.08,.3,(0,.12,0),par=bu,axis=1,r2=.08); cap=empty(par=bu); box(col,2.2,.5,.85,.26,par=cap,axis=1,r2=.08); m,_=pic(p,rough=.38,coat=.35); quad(m,1.6,.615,(0,-.256,0),par=cap); return bu,cap
 def pointer():
-    bm=bmesh.new(); a=[(0,0),(1.02,-.72),(.55,-.80),(.82,-1.36),(.58,-1.47),(.32,-.92),(0,-1.22)]; f=bm.faces.new([bm.verts.new((x,0,z)) for x,z in a]); ex=bmesh.ops.extrude_face_region(bm,geom=[f]); bmesh.ops.translate(bm,vec=(0,.2,0),verts=[v for v in ex['geom'] if isinstance(v,bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bmesh.ops.bevel(bm,geom=bm.edges[:],offset=.045,segments=3,affect='EDGES',profile=.5); me=bpy.data.meshes.new('ar'); bm.to_mesh(me); bm.free(); return add(me,wh)
+    bm=bmesh.new(); a=[(0,0),(1.02,-.72),(.55,-.80),(.82,-1.36),(.58,-1.47),(.32,-.92),(0,-1.22)]; f=bm.faces.new([bm.verts.new((x,0,z)) for x,z in a]); ex=bmesh.ops.extrude_face_region(bm,geom=[f]); bmesh.ops.translate(bm,vec=(0,.2,0),verts=[v for v in ex['geom'] if isinstance(v,bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bmesh.ops.bevel(bm,geom=bm.edges[:],offset=.045,segments=3,affect='EDGES',profile=.5); me=bpy.data.meshes.new('ar'); bm.to_mesh(me); bm.free(); return add(me,dk)
 def magnifier():
     g=empty(); torus(b1,.62,.10,rot=(math.pi/2,0,0),par=g); box(dk,.2,.2,1.15,.09,(.79,0,-.92),(0,-.62,0),g)
     m=bpy.data.materials.new('gl'); m.use_nodes=True; nt=m.node_tree; ou=nt.nodes['Material Output']; a=nt.nodes.new('ShaderNodeBsdfTransparent'); c=nt.nodes.new('ShaderNodeBsdfGlossy'); c.inputs['Roughness'].default_value=.05; mx=nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=.10; nt.links.new(a.outputs[0],mx.inputs[1]); nt.links.new(c.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],ou.inputs[0]); lathe(m,[(0,0),(.6,0)],rot=(math.pi/2,0,0),par=g); return g
@@ -75,7 +75,7 @@ def s6(t):
     for i,o in enumerate(ST): a=random.uniform(-.22,.22); s=pop(t,t6+i*.13); sc(o,s); o.location=(X[6]-.2+a*1.5+(i-2.5)*.16+(i-2.5)*.5*f,.35+i*.18+.6*f,1.62+.02*fl(i)); o.rotation_euler=(0,a*.8,.05*fl(i,.5))
     s=pop(t,t6+.75); sc(iv,s*(1+.12*f)); iv.location=(X[6]+.05*(1-f),-.0-1.1*f,1.7+.03*fl(1)); iv.rotation_euler=(0,.10*(1-f)-.02,.04*fl(2,.6)-.05*f)
     sc(aq,pop(t,b['amt']-.7)); aq.location=(X[6],-.6,4.05+.03*fl(3)); swap(aqx,f"a{int(cl((t-b['amt'])/.9)*6)}")
-    g=r(t,b['look'],2.6); hx,hz=X[6]+.93,1.24; m6.location=(L(X[6]-1.6,hx-.02,g)+.7*math.sin(g*9)*(1-g),-1.75,L(3.2,hz,g)); w=r(t,b['scan']-.1,.6); sc(m6,1.05*pop(t,b['look']-.3)*(1-r(t,b['scan']+.05,.5))); sc(hl,1.12*pop(t,b['scan']+.15)*(1+.03*math.sin(t*6))); hl.location=(hx,-1.27,hz+.03*fl(1)); hl.rotation_euler=(0,-.02,.04*fl(2,.6)-.05)
+    g=r(t,b['look'],2.6); hx,hz=X[6]+.86,1.46; m6.location=(L(X[6]-1.6,hx-.02,g)+.7*math.sin(g*9)*(1-g),-1.75,L(3.2,hz,g)); w=r(t,b['scan']-.1,.6); sc(m6,1.05*pop(t,b['look']-.3)*(1-r(t,b['scan']+.05,.5))); sc(hl,1.12*pop(t,b['scan']+.15)*(1+.03*math.sin(t*6))); hl.location=(hx,-1.27,hz+.03*fl(1)); hl.rotation_euler=(0,-.02,.04*fl(2,.6)-.05)
 # ---- 7 snooze, later, reminder, undo
 begin(); ck=empty((X[7]-1.9,0,2.05)); lathe(b1,[(0,0),(1.22,0),(1.36,.08),(1.36,.30),(1.24,.38),(1.18,.30),(0,.30)],rot=(math.pi/2,0,0),par=ck); lathe(wh,[(0,.31),(1.17,.31)],rot=(math.pi/2,0,0),par=ck); [box(dk,.07,.04,.20 if i%3==0 else .11,.02,(1.0*math.sin(i*math.pi/6),-.33,1.0*math.cos(i*math.pi/6)),(0,i*math.pi/6,0),ck) for i in range(12)]; hh=empty((0,-.37,0),par=ck); box(dk,.11,.05,.62,.04,(0,0,.25),par=hh); mh=empty((0,-.43,0),par=ck); box(b1,.08,.05,.92,.03,(0,0,.38),par=mh); lathe(co,[(0,0),(.09,0),(.09,.12),(0,.12)],(0,-.36,0),(math.pi/2,0,0),ck); [lathe(b2,[(0,0),(.30,0),(.24,.18),(.10,.27),(0,.28)],(x,-.15,1.28),(0,a,0),ck) for x,a in((-.72,-.5),(.72,.5))]
 z7=env(te,1.45); l7,_=card('cards/w0.png',2.0,.565); be=empty(); lathe(mat('gold','f0b95b',.3,coat=.5),[(0,.95),(.10,.95),(.16,.88),(.36,.72),(.44,.40),(.52,.10),(.68,-.06),(.70,-.14),(.62,-.16),(0,-.10)],par=be); ball(co,.15,be,(0,0,-.22)); torus(dk,.12,.04,(0,0,1.05),(math.pi/2,0,0),be); n7,_=card('cards/w1.png',2.0,.565); u7,uc=button('cards/u0.png'); ar7=pointer()
@@ -103,9 +103,20 @@ def s8(t):
     sc(en,pop(t,b['simple']-.1,.8)); en.location=(X[8],-1.2,4.25+.03*fl(2)); en.rotation_euler=(-.05,0,0)
 ORDER.append(set(bpy.data.objects)); OBJ=[ORDER[i+1]-ORDER[i] for i in range(9)]
 kl=[area((-5,-6,8),(0,0,1.5),5,5,760,(1,.97,.93)),area((6,-5,4),(0,0,1.5),4,4,170,(.85,.93,1)),area((2,5,8),(0,0,1.5),5,3,200)]; base=[o.location.copy() for o in kl]; world((.90,.94,.98),.42)
-VIEW=[(10.6,1.75),(11.6,2.35),(9.9,1.95),(9.6,1.8),(9.4,1.75),(10.2,1.95),(10.6,2.2),(10.4,2.0),(10.8,2.0)]; K=[]
+VIEW=[(9.7,1.45),(11.6,2.35),(9.9,1.95),(9.6,1.8),(9.4,1.75),(10.2,1.95),(10.6,2.2),(10.4,2.0),(10.8,2.0)]; K=[]
 for i,(d,z) in enumerate(VIEW):
     a,e=T[i]+(0 if i==0 else .75),T[i+1]-(.45 if i<8 else 0); m=(a+e)/2; K+=[(a,(X[i]-.9,-d,2.9),(X[i],0,z),42),(m,(X[i]+.1,-d+.75,2.55),(X[i],0,z-.03),42)]+([(e,(X[i]+.9,-d+.2,2.6),(X[i]+.05,0,z),42)] if i<8 else [(b['simple'],(X[i]+.6,-d+.3,2.6),(X[i],0,2.1),42),(e+.5,(X[i],-12.6,2.9),(X[i],0,2.55),42)])
+def path(K,t):
+    # smooth, but it can never swing past a framing (monotone cubic)
+    import numpy as np
+    ts=[k[0] for k in K]; Y=np.array([[*k[1],*k[2],k[3]] for k in K],float); i=max(0,min(len(K)-2,sum(x<=t for x in ts)-1))
+    def slope(j): return (Y[j+1]-Y[j])/(ts[j+1]-ts[j])
+    def tan(j):
+        if j==0: return slope(0)
+        if j==len(K)-1: return slope(j-1)
+        a,c=slope(j-1),slope(j); return np.where(a*c>0,2*a*c/np.where(a*c>0,a+c,1),0)
+    h=ts[i+1]-ts[i]; u=cl((t-ts[i])/h); v=(2*u**3-3*u*u+1)*Y[i]+(u**3-2*u*u+u)*h*tan(i)+(3*u*u-2*u**3)*Y[i+1]+(u**3-u*u)*h*tan(i+1)
+    return v[:3],v[3:6],float(v[6])
 SC=[s0,s1,s2,s3,s4,s5,s6,s7,s8]; SHOWN=[None]*9
 def pose(t):
     p,q,l=path(K,t); look(p,q,l); [setattr(o,'location',c+V((q[0],0,0))) for o,c in zip(kl,base)]
